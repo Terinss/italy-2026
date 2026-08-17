@@ -492,13 +492,13 @@ document.querySelectorAll('[data-goto]').forEach(el=>{
 /* scrollspy + back to top */
 const links=[...document.querySelectorAll('nav a')];
 const secs=links.map(a=>document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
-const top=document.getElementById('top');
-top.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+const topBtn=document.getElementById('top');
+topBtn.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
 function spy(){
   const y=window.scrollY+90; let cur=null;
   secs.forEach(s=>{if(s.offsetTop<=y) cur=s.id;});
   links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur));
-  top.classList.toggle('on',window.scrollY>700);
+  topBtn.classList.toggle('on',window.scrollY>700);
 }
 addEventListener('scroll',spy,{passive:true}); spy();
 </script>
